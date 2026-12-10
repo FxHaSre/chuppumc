@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102b2a">
+<title>Nervous System — Study &amp; Quiz</title>
+<style>
+:root{--bg:#eef5f3;--ink:#123331;--muted:#607875;--card:#fff;--line:#d4e3df;--teal:#087f70;--blue:#3868d9;--purple:#8050b5;--gold:#b87918;--red:#c64d50}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(135deg,#102b2a,#17594f);color:white;padding:38px 18px 30px}
+.hero,main{max-width:1000px;margin:auto}.eyebrow{letter-spacing:.14em;text-transform:uppercase;font-size:.76rem;font-weight:800;color:#a8e3d4}
+h1{font-size:clamp(2.2rem,7vw,4.2rem);line-height:1.02;margin:10px 0;letter-spacing:-.04em}.intro{max-width:720px;color:#d6e9e4;margin:12px 0 0}
+main{padding:20px 16px 60px}
+nav{position:sticky;top:8px;z-index:10;display:flex;gap:7px;overflow-x:auto;padding:7px;background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:16px;box-shadow:0 5px 20px #12333112;backdrop-filter:blur(12px)}
+nav a{white-space:nowrap;text-decoration:none;color:var(--muted);font-weight:700;font-size:.9rem;padding:9px 12px;border-radius:10px}
+nav a:hover,nav a.active{background:var(--ink);color:white}
+section{scroll-margin-top:90px;margin-top:28px}.section-head{display:flex;gap:12px;align-items:end;justify-content:space-between;margin-bottom:13px}
+h2{font-size:1.55rem;line-height:1.15;margin:0;letter-spacing:-.02em}.hint{color:var(--muted);font-size:.9rem;margin:5px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 4px 14px #12333108}
+.card h3{margin:0 0 7px;font-size:1.08rem}.tag{display:inline-block;font-size:.75rem;font-weight:800;color:var(--teal);background:#e4f4ef;padding:4px 9px;border-radius:999px;margin-bottom:8px}
+ul,ol{padding-left:20px;margin:8px 0}li{margin:4px 0}.muted{color:var(--muted)}
+table{border-collapse:collapse;width:100%;background:white;border-radius:14px;overflow:hidden;border:1px solid var(--line);font-size:.94rem}
+th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#e4f0ed;color:#244b46}tr:last-child td{border-bottom:0}
+.callout{background:#e5f3ef;border-left:4px solid var(--teal);padding:13px 15px;border-radius:10px;margin:12px 0}
+details{background:white;border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin:9px 0}
+summary{font-weight:750;cursor:pointer}details p{margin:9px 0 0}
+.searchrow{display:flex;gap:8px;margin:12px 0}.searchrow input{width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;background:white}
+.qa{border-top:1px solid var(--line);padding:13px 0}.qa:first-child{border-top:0}.answer{color:var(--muted);margin:6px 0 0}
+.quizbox{background:white;border:1px solid var(--line);padding:18px;border-radius:16px}
+.options{display:grid;gap:8px;margin:12px 0}.options button{font:inherit;text-align:left;border:1px solid var(--line);background:#f7faf9;padding:11px 13px;border-radius:10px;cursor:pointer}
+.options button:hover{border-color:var(--teal)}.options button.correct{background:#dff4e9;border-color:#27976a}.options button.wrong{background:#ffebeb;border-color:#d45b5b}
+.action{border:0;border-radius:10px;background:var(--ink);color:white;font:inherit;font-weight:750;padding:10px 16px;cursor:pointer}
+footer{margin-top:35px;color:var(--muted);font-size:.86rem;border-top:1px solid var(--line);padding-top:18px}
+@media(max-width:600px){header{padding-top:30px}main{padding-left:12px;padding-right:12px}table{font-size:.85rem}th,td{padding:9px 8px}.section-head{display:block}}
+.quiz-controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}.quiz-controls label{font-weight:700}
+.quiz-controls select{font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink)}
+.quiz-stats{display:flex;gap:16px;flex-wrap:wrap;font-weight:700;color:var(--muted);margin:12px 0}
+.progress{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0 18px}
+.progress i{display:block;height:100%;width:0;background:var(--teal);transition:width .2s}
+.quiz-actions{display:flex;gap:9px;flex-wrap:wrap}.action:disabled{opacity:.45;cursor:not-allowed}
+.action.secondary{background:#e7efec;color:var(--ink)}.quiz-result{margin-top:15px;padding:13px;border-radius:12px;background:#e8f5ee;font-weight:800}
+</style>
+</head>
+<body>
+<header><div class="hero">
+<div class="eyebrow">Human anatomy • physiology • clinical basics</div>
+<h1>Nervous<br>System</h1>
+<p class="intro">A student-friendly study guide covering the brain, spinal cord, peripheral nerves, neurons, nervous system divisions, common neurological conditions, diagnostic tests and 200 practice questions.</p>
+</div></header>
+<main>
+<nav aria-label="Study topics">
+<a href="#overview" class="active">Overview</a><a href="#anatomy">Anatomy</a><a href="#neurons">Neurons</a><a href="#divisions">Divisions</a><a href="#brain">Brain</a><a href="#spinal">Spinal cord &amp; CSF</a><a href="#conditions">Conditions</a><a href="#diagnosis">Diagnosis</a><a href="#questions">Q &amp; A</a><a href="#quiz">Quiz</a>
+</nav>
+
+<section id="overview">
+<div class="section-head"><div><h2>1. Nervous system — overview</h2><p class="hint">The body's fast communication and control network</p></div></div>
+<div class="card">
+<p>The <b>nervous system</b> gathers information from inside and outside the body, processes it and sends signals to muscles, glands and organs. It helps us move, think, feel, learn and maintain vital body functions.</p>
+<div class="callout"><b>Simple pathway:</b> Stimulus → sensory receptor → sensory neuron → CNS (processing) → motor neuron → muscle or gland response.</div>
+<p>Nerve communication uses electrical signals along neurons and chemical messengers at many synapses. The system works with the endocrine system to keep the body stable.</p>
+</div>
+<div class="grid">
+<div class="card"><span class="tag">Main control centre</span><h3>Central nervous system (CNS)</h3><p>The brain and spinal cord. It receives information, processes it and coordinates responses.</p></div>
+<div class="card"><span class="tag">Communication network</span><h3>Peripheral nervous system (PNS)</h3><p>Cranial nerves, spinal nerves and ganglia outside the brain and spinal cord. It connects the CNS with the rest of the body.</p></div>
+<div class="card"><span class="tag">Basic units</span><h3>Neurons and glial cells</h3><p>Neurons carry signals. Glial cells support, protect, nourish and insulate neurons.</p></div>
+</div>
+</section>
+
+<section id="anatomy">
+<div class="section-head"><div><h2>2. Main anatomical parts</h2><p class="hint">CNS and PNS structures</p></div></div>
+<div class="grid">
+<div class="card"><span class="tag">CNS</span><h3>Brain</h3><p>Inside the skull. Responsible for conscious thought, memory, emotion, perception, movement planning and control of vital functions.</p></div>
+<div class="card"><span class="tag">CNS</span><h3>Spinal cord</h3><p>Runs inside the vertebral canal. Carries sensory information to the brain and motor commands from the brain. It also coordinates fast reflexes.</p></div>
+<div class="card"><span class="tag">PNS</span><h3>Cranial nerves</h3><p>12 pairs of nerves that emerge from the brain and brainstem. They serve the head and neck, and some also connect with organs in the chest and abdomen.</p></div>
+<div class="card"><span class="tag">PNS</span><h3>Spinal nerves</h3><p>31 pairs of nerves connected to the spinal cord. They carry sensory and motor information between the CNS and the body.</p></div>
+</div>
+<div class="card">
+<h3>Two main anatomical divisions</h3>
+<table><thead><tr><th>Division</th><th>Includes</th><th>Main role</th></tr></thead><tbody>
+<tr><td><b>Central nervous system (CNS)</b></td><td>Brain and spinal cord</td><td>Integrates information and coordinates responses.</td></tr>
+<tr><td><b>Peripheral nervous system (PNS)</b></td><td>Cranial nerves, spinal nerves and peripheral ganglia</td><td>Connects the CNS to sensory receptors, muscles, glands and organs.</td></tr>
+</tbody></table>
+</div>
+</section>
+
+<section id="neurons">
+<div class="section-head"><div><h2>3. Neurons and supporting cells</h2><p class="hint">How nervous tissue sends and supports signals</p></div></div>
+<div class="grid">
+<div class="card"><span class="tag">Signal receiver</span><h3>Dendrites</h3><p>Branch-like extensions that receive information from other neurons or sensory receptors.</p></div>
+<div class="card"><span class="tag">Cell centre</span><h3>Cell body (soma)</h3><p>Contains the nucleus and most of the cell's organelles. It maintains the neuron and integrates incoming signals.</p></div>
+<div class="card"><span class="tag">Signal carrier</span><h3>Axon</h3><p>A long extension that carries electrical impulses away from the cell body toward another neuron, muscle or gland.</p></div>
+<div class="card"><span class="tag">Insulation</span><h3>Myelin sheath</h3><p>A fatty insulating layer around many axons. It increases the speed of electrical signal conduction.</p></div>
+</div>
+<div class="card">
+<h3>Neuron communication</h3>
+<ol><li>A stimulus activates a sensory receptor.</li><li>An electrical impulse travels along the neuron membrane.</li><li>At a chemical synapse, neurotransmitters are released.</li><li>Neurotransmitters cross the synaptic cleft and bind to receptors on the next cell.</li><li>The next neuron or effector responds.</li></ol>
+<div class="callout"><b>Remember:</b> Electrical signals travel along a neuron; chemical neurotransmitters commonly carry the message across a synapse.</div>
+</div>
+<div class="card">
+<h3>Glial cells — support team</h3>
+<table><thead><tr><th>Cell</th><th>Where</th><th>Main function</th></tr></thead><tbody>
+<tr><td>Astrocytes</td><td>CNS</td><td>Support neurons, regulate the chemical environment and help maintain the blood-brain barrier.</td></tr>
+<tr><td>Oligodendrocytes</td><td>CNS</td><td>Produce myelin around CNS axons.</td></tr>
+<tr><td>Microglia</td><td>CNS</td><td>Immune defence; remove damaged cells and debris.</td></tr>
+<tr><td>Ependymal cells</td><td>CNS</td><td>Line ventricles and help with CSF movement.</td></tr>
+<tr><td>Schwann cells</td><td>PNS</td><td>Produce myelin around peripheral axons.</td></tr>
+<tr><td>Satellite cells</td><td>PNS</td><td>Support neuron cell bodies in peripheral ganglia.</td></tr>
+</tbody></table>
+</div>
+</section>
+
+<section id="divisions">
+<div class="section-head"><div><h2>4. Functional divisions and pathways</h2><p class="hint">Voluntary, involuntary, sensory and motor functions</p></div></div>
+<div class="card">
+<table><thead><tr><th>Division / pathway</th><th>Main structures</th><th>Primary function</th></tr></thead><tbody>
+<tr><td><b>Somatic nervous system</b></td><td>Sensory receptors and motor nerves to skeletal muscles</td><td>Conscious sensation and voluntary skeletal muscle movement.</td></tr>
+<tr><td><b>Autonomic nervous system (ANS)</b></td><td>Sympathetic and parasympathetic pathways</td><td>Involuntary regulation of heart rate, blood pressure, digestion, sweating and other organ functions.</td></tr>
+<tr><td><b>Enteric nervous system</b></td><td>Nerve networks in the gastrointestinal wall</td><td>Local control of gut movement, secretion and digestive reflexes.</td></tr>
+<tr><td><b>Afferent pathway</b></td><td>Sensory nerve fibres</td><td>Carries information from receptors toward the CNS.</td></tr>
+<tr><td><b>Efferent pathway</b></td><td>Motor nerve fibres</td><td>Carries commands from the CNS to muscles and glands.</td></tr>
+</tbody></table>
+</div>
+<div class="grid">
+<div class="card"><span class="tag">Fight or flight</span><h3>Sympathetic division</h3><p>Prepares the body for action. It generally increases heart rate, dilates pupils and redirects resources toward immediate activity.</p></div>
+<div class="card"><span class="tag">Rest and digest</span><h3>Parasympathetic division</h3><p>Supports routine maintenance. It generally slows heart rate and promotes digestion and glandular secretion.</p></div>
+<div class="card"><span class="tag">Gut control</span><h3>Enteric division</h3><p>Coordinates intestinal movement and secretion. It can manage many local digestive reflexes independently, while still communicating with the CNS.</p></div>
+</div>
+<div class="callout"><b>Easy memory tip:</b> Afferent = arrives at the CNS. Efferent = exits the CNS.</div>
+</section>
+
+<section id="brain">
+<div class="section-head"><div><h2>5. Brain and key structures</h2><p class="hint">Command, relay, coordination and vital control</p></div></div>
+<div class="grid">
+<div class="card"><span class="tag">Main command centre</span><h3>Brain / cerebrum</h3><p>The cerebral cortex supports conscious thought, language, memory, perception and voluntary planning. Deeper structures and the brainstem help regulate emotion, sleep, breathing, heart rate and blood pressure.</p></div>
+<div class="card"><span class="tag">Sensory relay</span><h3>Thalamus</h3><p>A paired structure deep in the brain. It relays most incoming sensory information (except smell) to the correct areas of the cerebral cortex. It also participates in motor circuits and alertness.</p></div>
+<div class="card"><span class="tag">Coordination</span><h3>Cerebellum</h3><p>Located beneath the back of the cerebrum. It compares intended movement with sensory feedback to improve timing, precision, posture and balance. It fine-tunes movement rather than initiating it.</p></div>
+<div class="card"><span class="tag">Vital control</span><h3>Brainstem</h3><p>Includes the midbrain, pons and medulla. It supports alertness and essential functions such as breathing, heart rate and blood pressure.</p></div>
+</div>
+<div class="card">
+<h3>Brain lobes — quick reference</h3>
+<table><thead><tr><th>Lobe</th><th>Main functions</th></tr></thead><tbody>
+<tr><td>Frontal</td><td>Planning, decision-making, personality, voluntary movement and speech production.</td></tr>
+<tr><td>Parietal</td><td>Processing touch, pain, temperature and body position; spatial awareness.</td></tr>
+<tr><td>Temporal</td><td>Hearing, memory and language comprehension.</td></tr>
+<tr><td>Occipital</td><td>Visual processing.</td></tr>
+</tbody></table>
+</div>
+</section>
+
+<section id="spinal">
+<div class="section-head"><div><h2>6. Spinal cord and cerebrospinal fluid (CSF)</h2><p class="hint">Signal highway and protective fluid environment</p></div></div>
+<div class="grid">
+<div class="card"><span class="tag">Two-way pathway</span><h3>Spinal cord</h3><p>A long column of nervous tissue extending from the brainstem through the vertebral canal. Ascending pathways carry sensory signals to the brain; descending pathways carry motor commands to the body.</p></div>
+<div class="card"><span class="tag">Fast response</span><h3>Reflex arcs</h3><p>Some responses are coordinated in the spinal cord. For example, a hand may pull away from heat before the person consciously processes the pain.</p></div>
+<div class="card"><span class="tag">Protective fluid</span><h3>Cerebrospinal fluid</h3><p>CSF is a clear fluid produced mainly by the choroid plexuses in the brain ventricles. It circulates through the ventricles and around the brain and spinal cord.</p></div>
+</div>
+<div class="card">
+<h3>CSF — main functions</h3>
+<ul><li><b>Cushioning:</b> helps protect delicate brain and spinal tissue from impact.</li><li><b>Buoyancy:</b> supports the brain in fluid and reduces its effective weight.</li><li><b>Chemical stability:</b> helps maintain a suitable environment for neurons.</li><li><b>Waste clearance:</b> helps remove metabolic waste products.</li></ul>
+<p>CSF is reabsorbed into the bloodstream, mainly through arachnoid granulations into the dural venous sinuses.</p>
+</div>
+<div class="card">
+<h3>Five important structures and their roles</h3>
+<table><thead><tr><th>Structure</th><th>Location</th><th>Main role</th></tr></thead><tbody>
+<tr><td>Brain</td><td>Inside the skull</td><td>Thought, memory, emotion, senses, movement planning and vital control.</td></tr>
+<tr><td>Thalamus</td><td>Deep central brain</td><td>Sensory relay, motor circuit routing and alertness.</td></tr>
+<tr><td>Cerebellum</td><td>Below the back of the cerebrum</td><td>Balance, posture, timing and smooth movement.</td></tr>
+<tr><td>Spinal cord</td><td>Vertebral canal</td><td>Two-way communication between brain and body; reflexes.</td></tr>
+<tr><td>CSF</td><td>Ventricles and around brain/spinal cord</td><td>Cushioning, buoyancy, waste removal and chemical stability.</td></tr>
+</tbody></table>
+</div>
+</section>
+
+<section id="conditions">
+<div class="section-head"><div><h2>7. Common neurological conditions</h2><p class="hint">Conditions affecting the brain, spinal cord and peripheral nerves</p></div></div>
+<div class="grid">
+<div class="card"><span class="tag">Blood flow problem</span><h3>Stroke and TIA</h3><p>A stroke occurs when blood flow to part of the brain is blocked or bleeding occurs. A transient ischaemic attack (TIA) causes temporary neurological symptoms and needs urgent medical assessment.</p></div>
+<div class="card"><span class="tag">Electrical activity</span><h3>Seizures and epilepsy</h3><p>A seizure is a temporary episode of abnormal electrical activity in the brain. Epilepsy is a disorder involving an enduring tendency to have recurrent unprovoked seizures.</p></div>
+<div class="card"><span class="tag">Progressive disorders</span><h3>Neurodegenerative diseases</h3><p>Progressive loss or dysfunction of neurons. Examples include Alzheimer's disease, which commonly affects memory and cognition, and Parkinson's disease, which affects movement.</p></div>
+<div class="card"><span class="tag">Peripheral nerve damage</span><h3>Peripheral neuropathy</h3><p>Damage to nerves outside the brain and spinal cord. It can cause numbness, tingling, pain or weakness. Causes include diabetes, vitamin deficiencies, injury and autoimmune disease.</p></div>
+<div class="card"><span class="tag">Infection / inflammation</span><h3>Meningitis and encephalitis</h3><p>Meningitis is inflammation of the meninges. Encephalitis is inflammation of brain tissue. Both can be serious and need prompt medical assessment.</p></div>
+<div class="card"><span class="tag">Immune-mediated</span><h3>Multiple sclerosis</h3><p>An immune-mediated condition that damages myelin in the CNS and can disrupt communication between the brain and body.</p></div>
+</div>
+<div class="callout"><b>Emergency note:</b> Sudden face drooping, one-sided weakness, speech difficulty, a first seizure, sudden severe headache or rapidly worsening confusion needs urgent medical help.</div>
+</section>
+
+<section id="diagnosis">
+<div class="section-head"><div><h2>8. Diagnostic procedures</h2><p class="hint">Clinical examination and tests help locate the problem and identify its cause</p></div></div>
+<div class="card">
+<table><thead><tr><th>Test</th><th>What it checks</th><th>Common purpose</th></tr></thead><tbody>
+<tr><td><b>Neurological examination</b></td><td>Mental status, cranial nerves, strength, coordination, sensation and reflexes.</td><td>Identifies patterns that may point to a brain, spinal cord, nerve or muscle problem.</td></tr>
+<tr><td><b>MRI</b></td><td>Detailed soft-tissue images of the brain and spinal cord.</td><td>Assesses tumours, inflammation, structural changes, demyelination and many other conditions.</td></tr>
+<tr><td><b>CT scan</b></td><td>Cross-sectional X-ray images.</td><td>Fast assessment in emergencies, including suspected bleeding, head injury or stroke.</td></tr>
+<tr><td><b>EEG</b></td><td>Electrical patterns produced by the brain.</td><td>Helps investigate seizures and some altered-consciousness conditions.</td></tr>
+<tr><td><b>Nerve conduction study</b></td><td>Speed and strength of electrical signals in peripheral nerves.</td><td>Assesses peripheral nerve function.</td></tr>
+<tr><td><b>EMG</b></td><td>Electrical activity in skeletal muscles.</td><td>Helps assess muscle disorders and problems involving motor nerves.</td></tr>
+<tr><td><b>Lumbar puncture / CSF analysis</b></td><td>Fluid collected from the lower back.</td><td>Can help identify infection, inflammation and selected neurological disorders.</td></tr>
+<tr><td><b>Blood tests</b></td><td>Glucose, vitamin levels, electrolytes, inflammatory or immune markers and other values.</td><td>Looks for metabolic, nutritional, infectious or immune-related causes.</td></tr>
+</tbody></table>
+</div>
+</section>
+
+<section id="questions">
+<div class="section-head"><div><h2>9. Quick Q &amp; A</h2><p class="hint">Tap each question to reveal the answer</p></div></div>
+<div class="searchrow"><input id="qaSearch" type="search" placeholder="Search a question or keyword…"></div>
+<div id="qaList">
+<div class="qa"><details><summary>What are the two main anatomical divisions of the nervous system?</summary><p class="answer">The central nervous system (brain and spinal cord) and peripheral nervous system (nerves and ganglia outside the CNS).</p></details></div>
+<div class="qa"><details><summary>What is the main function of a neuron?</summary><p class="answer">To receive, process and transmit information using electrical and chemical signals.</p></details></div>
+<div class="qa"><details><summary>What is the function of the myelin sheath?</summary><p class="answer">It insulates axons and helps nerve impulses travel faster.</p></details></div>
+<div class="qa"><details><summary>What does the thalamus do?</summary><p class="answer">It relays most sensory information to the cerebral cortex and participates in motor circuits and alertness.</p></details></div>
+<div class="qa"><details><summary>What does the cerebellum do?</summary><p class="answer">It coordinates movement, balance, posture, timing and precision.</p></details></div>
+<div class="qa"><details><summary>What is the difference between afferent and efferent?</summary><p class="answer">Afferent signals travel toward the CNS; efferent signals travel away from the CNS.</p></details></div>
+<div class="qa"><details><summary>What are the two major divisions of the ANS?</summary><p class="answer">Sympathetic and parasympathetic divisions.</p></details></div>
+<div class="qa"><details><summary>What is the role of CSF?</summary><p class="answer">It cushions and supports the brain and spinal cord, helps maintain chemical stability and assists waste clearance.</p></details></div>
+<div class="qa"><details><summary>What does an EEG record?</summary><p class="answer">Electrical activity of the brain.</p></details></div>
+<div class="qa"><details><summary>What is peripheral neuropathy?</summary><p class="answer">Damage or dysfunction of peripheral nerves, often causing numbness, tingling, pain or weakness.</p></details></div>
+<div class="qa"><details><summary>What is meningitis?</summary><p class="answer">Inflammation of the meninges, the protective membranes around the brain and spinal cord.</p></details></div>
+<div class="qa"><details><summary>What is the role of the spinal cord in reflexes?</summary><p class="answer">It can coordinate rapid, automatic responses through reflex arcs before conscious processing is complete.</p></details></div>
+</div>
+</section>
+
+<section id="quiz">
+<div class="section-head"><div><h2>10. Practice Quiz — 200 Questions</h2><p class="hint">Choose the correct answer. Questions and options shuffle each round, with instant feedback.</p></div></div>
+<div class="quizbox">
+<div class="quiz-controls"><label for="quizLength">Questions per round</label>
+<select id="quizLength"><option value="10">10 Questions</option><option value="25">25 Questions</option><option value="50">50 Questions</option><option value="100">100 Questions</option><option value="200" selected>All 200 Questions</option></select>
+<button class="action" id="startQuiz" type="button">Start / Shuffle</button></div>
+<div class="quiz-stats"><span id="quizCount">Ready • 200 questions in bank</span><span id="quizScore">Score: 0</span><span id="quizDone">Answered: 0</span></div>
+<div class="progress"><i id="quizProgress"></i></div>
+<h3 id="quizQuestion">Press Start / Shuffle to begin.</h3>
+<div class="options" id="quizOptions"></div><p id="quizFeedback" aria-live="polite"></p>
+<div class="quiz-actions"><button class="action" id="nextQuestion" type="button" disabled>Next question</button><button class="action secondary" id="restartQuiz" type="button">Restart / Shuffle</button></div>
+<div id="quizResult" class="quiz-result" hidden></div>
+</div>
+</section>
+
+<footer>Study resource for learning and revision. This educational overview does not replace textbooks, current clinical guidelines or advice from a qualified healthcare professional.</footer>
+</main>
+<script>
+const qaSearch=document.getElementById('qaSearch');
+qaSearch.addEventListener('input',()=>{const q=qaSearch.value.toLowerCase();document.querySelectorAll('#qaList .qa').forEach(x=>x.hidden=!x.innerText.toLowerCase().includes(q));});
+const links=[...document.querySelectorAll('nav a')];
+if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('active',a.hash==='#'+e.target.id));}),{rootMargin:'-20% 0px -70% 0px'});document.querySelectorAll('main section').forEach(s=>observer.observe(s));}
+const questionBank=[{"q": "What are the two main anatomical divisions of the nervous system?", "a": "Central nervous system and peripheral nervous system", "c": "anatomy"}, {"q": "Which structures form the central nervous system?", "a": "Brain and spinal cord", "c": "anatomy"}, {"q": "What structures make up the peripheral nervous system?", "a": "Cranial nerves, spinal nerves and peripheral ganglia", "c": "anatomy"}, {"q": "How many pairs of cranial nerves are there?", "a": "12 pairs", "c": "anatomy"}, {"q": "How many pairs of spinal nerves are there?", "a": "31 pairs", "c": "anatomy"}, {"q": "Where is the brain protected?", "a": "Inside the skull (cranium)", "c": "anatomy"}, {"q": "Where does the spinal cord run?", "a": "Inside the vertebral canal", "c": "anatomy"}, {"q": "What is the outer folded layer of the cerebrum called?", "a": "Cerebral cortex", "c": "anatomy"}, {"q": "What is the thalamus commonly described as?", "a": "A major sensory relay station", "c": "anatomy"}, {"q": "Where is the cerebellum located?", "a": "Below the back of the cerebrum", "c": "anatomy"}, {"q": "What fluid-filled spaces inside the brain contain CSF?", "a": "Ventricles", "c": "anatomy"}, {"q": "What tissue produces most cerebrospinal fluid?", "a": "Choroid plexus", "c": "anatomy"}, {"q": "What are the protective membranes around the brain and spinal cord called?", "a": "Meninges", "c": "anatomy"}, {"q": "Name the three meningeal layers from outer to inner.", "a": "Dura mater, arachnoid mater and pia mater", "c": "anatomy"}, {"q": "What is the brainstem made up of?", "a": "Midbrain, pons and medulla oblongata", "c": "anatomy"}, {"q": "Which brain region contains the medulla oblongata?", "a": "Brainstem", "c": "anatomy"}, {"q": "What connects the two cerebral hemispheres?", "a": "Corpus callosum", "c": "anatomy"}, {"q": "Which lobe is mainly involved in vision?", "a": "Occipital lobe", "c": "anatomy"}, {"q": "Which lobe is strongly associated with hearing and language comprehension?", "a": "Temporal lobe", "c": "anatomy"}, {"q": "Which lobe is important for planning and voluntary movement?", "a": "Frontal lobe", "c": "anatomy"}, {"q": "Which lobe processes much of the body's touch and spatial sensory information?", "a": "Parietal lobe", "c": "anatomy"}, {"q": "What is the basic structural and functional unit of nervous tissue?", "a": "Neuron", "c": "anatomy"}, {"q": "What are the branching structures that receive signals on a neuron?", "a": "Dendrites", "c": "anatomy"}, {"q": "What part of a neuron usually carries impulses away from the cell body?", "a": "Axon", "c": "anatomy"}, {"q": "What is the junction between communicating neurons called?", "a": "Synapse", "c": "anatomy"}, {"q": "Which cells support, protect and nourish neurons?", "a": "Glial cells (neuroglia)", "c": "cell"}, {"q": "What is the insulating covering around many axons called?", "a": "Myelin sheath", "c": "cell"}, {"q": "Which glial cells form myelin in the central nervous system?", "a": "Oligodendrocytes", "c": "cell"}, {"q": "Which glial cells form myelin in the peripheral nervous system?", "a": "Schwann cells", "c": "cell"}, {"q": "What is the gap between adjacent myelin segments called?", "a": "Node of Ranvier", "c": "cell"}, {"q": "What is the main function of myelin?", "a": "To increase the speed of nerve impulse conduction", "c": "cell"}, {"q": "What is the resting membrane potential?", "a": "The electrical voltage difference across a resting cell membrane", "c": "cell"}, {"q": "Which ion usually moves into a neuron during the rising phase of an action potential?", "a": "Sodium ions (Na+)", "c": "cell"}, {"q": "Which ion movement mainly helps repolarize a neuron after an action potential?", "a": "Potassium ions (K+) moving out", "c": "cell"}, {"q": "What is the all-or-none principle?", "a": "An action potential occurs fully once threshold is reached", "c": "cell"}, {"q": "What is a neurotransmitter?", "a": "A chemical messenger released by a neuron", "c": "cell"}, {"q": "Which neurotransmitter is released at the neuromuscular junction?", "a": "Acetylcholine", "c": "cell"}, {"q": "What enzyme breaks down acetylcholine in the synaptic cleft?", "a": "Acetylcholinesterase", "c": "cell"}, {"q": "What is saltatory conduction?", "a": "Impulse transmission that appears to jump between nodes of Ranvier", "c": "cell"}, {"q": "What is the role of astrocytes?", "a": "Support neurons and help maintain the blood-brain barrier and local environment", "c": "cell"}, {"q": "What is the role of microglia?", "a": "Immune defence and removal of debris in the CNS", "c": "cell"}, {"q": "What is the role of ependymal cells?", "a": "Line the ventricles and help with CSF movement", "c": "cell"}, {"q": "What is the role of satellite cells in the PNS?", "a": "Support neuron cell bodies in peripheral ganglia", "c": "cell"}, {"q": "What is a sensory receptor?", "a": "A structure that detects a stimulus", "c": "cell"}, {"q": "What is a motor neuron?", "a": "A neuron that carries commands from the CNS to an effector", "c": "cell"}, {"q": "What is an interneuron?", "a": "A neuron that connects and processes signals within the CNS", "c": "cell"}, {"q": "What is a reflex arc?", "a": "The neural pathway that produces a reflex response", "c": "cell"}, {"q": "What is the usual order in a simple reflex arc?", "a": "Receptor, sensory neuron, integration centre, motor neuron, effector", "c": "cell"}, {"q": "What is a synaptic cleft?", "a": "The small gap between communicating cells at a chemical synapse", "c": "cell"}, {"q": "What happens when an inhibitory neurotransmitter acts on a neuron?", "a": "It makes the neuron less likely to fire an action potential", "c": "cell"}, {"q": "What does the somatic nervous system mainly control?", "a": "Voluntary skeletal muscle movement and conscious sensation", "c": "division"}, {"q": "What does the autonomic nervous system regulate?", "a": "Involuntary functions of organs, glands and smooth and cardiac muscle", "c": "division"}, {"q": "What are the two major divisions of the autonomic nervous system?", "a": "Sympathetic and parasympathetic divisions", "c": "division"}, {"q": "Which autonomic division is associated with fight-or-flight responses?", "a": "Sympathetic division", "c": "division"}, {"q": "Which autonomic division is associated with rest-and-digest activity?", "a": "Parasympathetic division", "c": "division"}, {"q": "Which division generally increases heart rate during stress?", "a": "Sympathetic division", "c": "division"}, {"q": "Which division generally slows the heart rate at rest?", "a": "Parasympathetic division", "c": "division"}, {"q": "What is the enteric nervous system?", "a": "A network of neurons in the gastrointestinal wall that controls gut activity", "c": "division"}, {"q": "What does afferent mean in nerve pathways?", "a": "Carrying information toward the central nervous system", "c": "division"}, {"q": "What does efferent mean in nerve pathways?", "a": "Carrying commands away from the central nervous system", "c": "division"}, {"q": "Which pathway carries sensory information from receptors to the CNS?", "a": "Afferent pathway", "c": "division"}, {"q": "Which pathway carries motor commands from the CNS to muscles or glands?", "a": "Efferent pathway", "c": "division"}, {"q": "What is an effector in the nervous system?", "a": "A muscle or gland that responds to a nerve signal", "c": "division"}, {"q": "Which cranial nerve is responsible for smell?", "a": "Olfactory nerve (CN I)", "c": "division"}, {"q": "Which cranial nerve is responsible for vision?", "a": "Optic nerve (CN II)", "c": "division"}, {"q": "Which cranial nerve controls many eye movements?", "a": "Oculomotor nerve (CN III)", "c": "division"}, {"q": "Which cranial nerve carries hearing and balance information?", "a": "Vestibulocochlear nerve (CN VIII)", "c": "division"}, {"q": "Which cranial nerve provides major parasympathetic supply to thoracic and abdominal organs?", "a": "Vagus nerve (CN X)", "c": "division"}, {"q": "What is the main function of the spinal nerves?", "a": "Connect the spinal cord with sensory receptors and muscles across the body", "c": "division"}, {"q": "What is a dermatome?", "a": "An area of skin mainly supplied by one spinal nerve root", "c": "division"}, {"q": "What is a ganglion in the PNS?", "a": "A cluster of neuron cell bodies outside the CNS", "c": "division"}, {"q": "What is a nucleus in neuroanatomy?", "a": "A cluster of neuron cell bodies within the CNS", "c": "division"}, {"q": "What does the sympathetic nervous system commonly do to pupils?", "a": "Dilates them", "c": "division"}, {"q": "What does parasympathetic activity commonly do to digestion?", "a": "Increases digestive activity and secretion", "c": "division"}, {"q": "Which nervous system division can control local intestinal reflexes?", "a": "Enteric nervous system", "c": "division"}, {"q": "What is the main role of the cerebrum?", "a": "Conscious thought, perception, memory, language and voluntary action", "c": "brain"}, {"q": "What is the main role of the cerebellum?", "a": "Coordination, balance, posture and fine-tuning movement", "c": "brain"}, {"q": "Does the cerebellum normally initiate voluntary movement?", "a": "No; it coordinates and fine-tunes movements initiated elsewhere", "c": "brain"}, {"q": "What is the main role of the thalamus?", "a": "Relay and process most sensory information to the cerebral cortex", "c": "brain"}, {"q": "Which major sense is the classic exception to thalamic sensory relay?", "a": "Smell (olfaction)", "c": "brain"}, {"q": "Which brain structure is important for regulating body temperature and hunger?", "a": "Hypothalamus", "c": "brain"}, {"q": "Which structure helps regulate breathing, heart rate and blood pressure?", "a": "Medulla oblongata", "c": "brain"}, {"q": "Which brain region helps regulate sleep and arousal and connects major brain areas?", "a": "Pons", "c": "brain"}, {"q": "Which structure is important for memory formation?", "a": "Hippocampus", "c": "brain"}, {"q": "Which structure is strongly involved in emotional processing, especially fear?", "a": "Amygdala", "c": "brain"}, {"q": "Which cortical area is important for producing speech?", "a": "Broca's area", "c": "brain"}, {"q": "Which cortical area is important for understanding spoken and written language?", "a": "Wernicke's area", "c": "brain"}, {"q": "What is the primary motor cortex responsible for?", "a": "Executing voluntary skeletal muscle movements", "c": "brain"}, {"q": "What is the primary somatosensory cortex responsible for?", "a": "Processing touch, pressure, pain, temperature and body position", "c": "brain"}, {"q": "Which lobe contains the primary visual cortex?", "a": "Occipital lobe", "c": "brain"}, {"q": "Which lobe contains the primary auditory cortex?", "a": "Temporal lobe", "c": "brain"}, {"q": "What is the basal ganglia's broad role?", "a": "Helping regulate movement and motor habits", "c": "brain"}, {"q": "What is the reticular activating system involved in?", "a": "Alertness and level of consciousness", "c": "brain"}, {"q": "What does lateralization mean in brain function?", "a": "Some functions are more strongly associated with one hemisphere than the other", "c": "brain"}, {"q": "Which hemisphere is dominant for language in most people?", "a": "Left hemisphere", "c": "brain"}, {"q": "What is neuroplasticity?", "a": "The nervous system's ability to change its connections and function with experience", "c": "brain"}, {"q": "What is the blood-brain barrier?", "a": "A selective barrier that limits movement of substances from blood into brain tissue", "c": "brain"}, {"q": "What is the main role of the corpus callosum?", "a": "Communication between the two cerebral hemispheres", "c": "brain"}, {"q": "Which brain region is essential for processing balance information with movement?", "a": "Cerebellum", "c": "brain"}, {"q": "Which structure helps coordinate endocrine responses through the pituitary gland?", "a": "Hypothalamus", "c": "brain"}, {"q": "What is the main function of the spinal cord?", "a": "Carry signals between the brain and body and coordinate reflexes", "c": "spine"}, {"q": "What is the conus medullaris?", "a": "The tapered lower end of the spinal cord", "c": "spine"}, {"q": "What is the cauda equina?", "a": "A bundle of spinal nerve roots below the end of the spinal cord", "c": "spine"}, {"q": "What is the dorsal root of a spinal nerve associated with?", "a": "Sensory (afferent) fibres entering the spinal cord", "c": "spine"}, {"q": "What is the ventral root of a spinal nerve associated with?", "a": "Motor (efferent) fibres leaving the spinal cord", "c": "spine"}, {"q": "Where are sensory neuron cell bodies for spinal nerves located?", "a": "Dorsal root ganglia", "c": "spine"}, {"q": "What is the grey matter of the spinal cord rich in?", "a": "Neuron cell bodies, dendrites and synapses", "c": "spine"}, {"q": "What is the white matter of the spinal cord mainly made of?", "a": "Myelinated axons in ascending and descending tracts", "c": "spine"}, {"q": "What is a spinal reflex?", "a": "A rapid, automatic response integrated through the spinal cord", "c": "spine"}, {"q": "Why can a withdrawal reflex happen before conscious awareness?", "a": "The reflex is processed locally in the spinal cord before the brain fully perceives it", "c": "spine"}, {"q": "What is the function of ascending spinal tracts?", "a": "Carry sensory information toward the brain", "c": "spine"}, {"q": "What is the function of descending spinal tracts?", "a": "Carry motor commands from the brain toward the spinal cord", "c": "spine"}, {"q": "What is cerebrospinal fluid abbreviated as?", "a": "CSF", "c": "spine"}, {"q": "Where is most CSF produced?", "a": "By the choroid plexuses in the brain ventricles", "c": "spine"}, {"q": "What is one mechanical function of CSF?", "a": "Cushion the brain and spinal cord against impact", "c": "spine"}, {"q": "How does CSF provide buoyancy?", "a": "It suspends the brain and reduces its effective weight", "c": "spine"}, {"q": "How does CSF help maintain the neural environment?", "a": "It helps stabilize chemical conditions and remove metabolic waste", "c": "spine"}, {"q": "Where does CSF circulate outside the ventricles?", "a": "In the subarachnoid space around the brain and spinal cord", "c": "spine"}, {"q": "How is CSF normally returned to the bloodstream?", "a": "Through arachnoid granulations into dural venous sinuses", "c": "spine"}, {"q": "What is hydrocephalus?", "a": "Abnormal accumulation of CSF in the ventricles", "c": "spine"}, {"q": "What is a stroke?", "a": "Brain injury caused by interrupted blood flow or bleeding in the brain", "c": "condition"}, {"q": "What is an ischaemic stroke?", "a": "A stroke caused by blockage of a blood vessel supplying the brain", "c": "condition"}, {"q": "What is a haemorrhagic stroke?", "a": "A stroke caused by bleeding into or around the brain", "c": "condition"}, {"q": "What does TIA stand for?", "a": "Transient ischaemic attack", "c": "condition"}, {"q": "What is a transient ischaemic attack?", "a": "Temporary neurological dysfunction caused by focal brain or retinal ischaemia without acute infarction", "c": "condition"}, {"q": "What is epilepsy?", "a": "A disorder characterized by an enduring tendency to have recurrent unprovoked seizures", "c": "condition"}, {"q": "What is a seizure?", "a": "A transient episode of abnormal excessive or synchronous neuronal activity", "c": "condition"}, {"q": "What is meningitis?", "a": "Inflammation of the meninges", "c": "condition"}, {"q": "What is encephalitis?", "a": "Inflammation of brain tissue", "c": "condition"}, {"q": "What is peripheral neuropathy?", "a": "Damage or dysfunction of peripheral nerves", "c": "condition"}, {"q": "What are common symptoms of peripheral neuropathy?", "a": "Numbness, tingling, pain or weakness", "c": "condition"}, {"q": "Which metabolic disease is a common cause of peripheral neuropathy?", "a": "Diabetes mellitus", "c": "condition"}, {"q": "How can vitamin B12 deficiency affect the nervous system?", "a": "It can damage nerves and cause sensory or gait problems", "c": "condition"}, {"q": "What is Alzheimer's disease commonly associated with?", "a": "Progressive cognitive decline and memory impairment", "c": "condition"}, {"q": "What is Parkinson's disease commonly associated with?", "a": "Bradykinesia, rigidity, resting tremor and postural instability", "c": "condition"}, {"q": "What is multiple sclerosis?", "a": "An immune-mediated disease causing damage to myelin in the central nervous system", "c": "condition"}, {"q": "What is a common consequence of damage to CNS myelin?", "a": "Slowed or disrupted nerve signal conduction", "c": "condition"}, {"q": "What is Bell's palsy?", "a": "Acute weakness or paralysis of one side of the face due to facial nerve dysfunction", "c": "condition"}, {"q": "What is sciatica?", "a": "Pain radiating along the sciatic nerve distribution, often due to nerve root irritation", "c": "condition"}, {"q": "What is a brain tumour?", "a": "An abnormal growth of cells in or around the brain", "c": "condition"}, {"q": "What is a concussion?", "a": "A mild traumatic brain injury causing temporary disturbance of brain function", "c": "condition"}, {"q": "What is a spinal cord injury?", "a": "Damage to the spinal cord that can impair movement, sensation and autonomic function", "c": "condition"}, {"q": "What is Guillain-Barré syndrome?", "a": "An acute immune-mediated peripheral neuropathy that can cause progressive weakness", "c": "condition"}, {"q": "What is myasthenia gravis?", "a": "An autoimmune disorder affecting neuromuscular transmission and causing fatigable weakness", "c": "condition"}, {"q": "What is delirium?", "a": "An acute, fluctuating disturbance in attention and awareness", "c": "condition"}, {"q": "What does a neurological examination assess?", "a": "Mental status, cranial nerves, strength, sensation, coordination and reflexes", "c": "diagnostic"}, {"q": "What does the Glasgow Coma Scale assess?", "a": "Level of consciousness using eye, verbal and motor responses", "c": "diagnostic"}, {"q": "What does MRI provide in neurological assessment?", "a": "Detailed images of brain and spinal cord soft tissues", "c": "diagnostic"}, {"q": "Why is CT often used in an acute head injury or suspected stroke?", "a": "It is fast and can rapidly detect acute bleeding and other urgent abnormalities", "c": "diagnostic"}, {"q": "What does EEG record?", "a": "Electrical activity of the brain", "c": "diagnostic"}, {"q": "Which test is commonly used to investigate suspected epilepsy?", "a": "Electroencephalography (EEG)", "c": "diagnostic"}, {"q": "What does a nerve conduction study measure?", "a": "How quickly and effectively electrical signals travel along peripheral nerves", "c": "diagnostic"}, {"q": "What does electromyography (EMG) assess?", "a": "Electrical activity of skeletal muscles", "c": "diagnostic"}, {"q": "What is a lumbar puncture?", "a": "A procedure to collect cerebrospinal fluid from the lower back", "c": "diagnostic"}, {"q": "What can CSF analysis help diagnose?", "a": "Infections, inflammation and some other neurological disorders", "c": "diagnostic"}, {"q": "What does a reflex test help assess?", "a": "Integrity of sensory and motor pathways and spinal reflex circuits", "c": "diagnostic"}, {"q": "What does a cranial nerve examination assess?", "a": "Functions of the twelve cranial nerves", "c": "diagnostic"}, {"q": "What does a sensory examination test?", "a": "Responses to touch, pain, temperature, vibration and position", "c": "diagnostic"}, {"q": "What does a motor examination assess?", "a": "Muscle bulk, tone, strength and abnormal movements", "c": "diagnostic"}, {"q": "What does a coordination test such as finger-to-nose assess?", "a": "Cerebellar function and coordination", "c": "diagnostic"}, {"q": "What is the Romberg test used to assess?", "a": "Balance, particularly reliance on proprioceptive and vestibular input", "c": "diagnostic"}, {"q": "Why might blood glucose be checked in a patient with altered consciousness?", "a": "Abnormal glucose can cause or contribute to altered mental status", "c": "diagnostic"}, {"q": "Which blood test may be checked when neuropathy is suspected due to deficiency?", "a": "Vitamin B12 level", "c": "diagnostic"}, {"q": "What does a brain CT angiogram assess?", "a": "Blood vessels in and around the brain", "c": "diagnostic"}, {"q": "What is the purpose of a carotid ultrasound?", "a": "Assess blood flow and narrowing in the carotid arteries", "c": "diagnostic"}, {"q": "What does a visual field test assess?", "a": "The extent of a person's peripheral and central vision", "c": "diagnostic"}, {"q": "What does a hearing test assess?", "a": "Auditory function", "c": "diagnostic"}, {"q": "What is evoked potential testing used to assess?", "a": "Electrical responses in neural pathways after specific sensory stimulation", "c": "diagnostic"}, {"q": "Why may MRI with contrast be ordered?", "a": "To help characterize lesions, inflammation, tumours or abnormal tissue enhancement", "c": "diagnostic"}, {"q": "What is the main purpose of clinical history in neurological diagnosis?", "a": "Identify symptom onset, pattern, progression, risk factors and associated features", "c": "diagnostic"}, {"q": "What does CNS stand for?", "a": "Central nervous system", "c": "clinical"}, {"q": "What does PNS stand for?", "a": "Peripheral nervous system", "c": "clinical"}, {"q": "What does ANS stand for?", "a": "Autonomic nervous system", "c": "clinical"}, {"q": "What does the abbreviation CN refer to in neurology?", "a": "Cranial nerve", "c": "clinical"}, {"q": "What does the abbreviation CSF stand for?", "a": "Cerebrospinal fluid", "c": "clinical"}, {"q": "What does the abbreviation EEG stand for?", "a": "Electroencephalography", "c": "clinical"}, {"q": "What does the abbreviation MRI stand for?", "a": "Magnetic resonance imaging", "c": "clinical"}, {"q": "What does the abbreviation CT stand for?", "a": "Computed tomography", "c": "clinical"}, {"q": "What does the abbreviation EMG stand for?", "a": "Electromyography", "c": "clinical"}, {"q": "What does the abbreviation TIA stand for?", "a": "Transient ischaemic attack", "c": "clinical"}, {"q": "What does the term paresis mean?", "a": "Partial weakness or loss of voluntary movement", "c": "clinical"}, {"q": "What does paralysis mean?", "a": "Loss of voluntary muscle movement", "c": "clinical"}, {"q": "What does hemiparesis mean?", "a": "Weakness affecting one side of the body", "c": "clinical"}, {"q": "What does paraplegia mean?", "a": "Paralysis affecting both legs, often with lower trunk involvement", "c": "clinical"}, {"q": "What does quadriplegia (tetraplegia) mean?", "a": "Paralysis affecting all four limbs", "c": "clinical"}, {"q": "What does aphasia mean?", "a": "Impaired language production or comprehension", "c": "clinical"}, {"q": "What does dysarthria mean?", "a": "Difficulty articulating speech due to impaired motor control", "c": "clinical"}, {"q": "What does ataxia mean?", "a": "Poor coordination of voluntary movement", "c": "clinical"}, {"q": "What does paraesthesia mean?", "a": "An abnormal sensation such as tingling or pins and needles", "c": "clinical"}, {"q": "What does anaesthesia mean in neurology?", "a": "Loss of sensation", "c": "clinical"}, {"q": "What does analgesia mean?", "a": "Absence or reduction of pain sensation", "c": "clinical"}, {"q": "What does syncope mean?", "a": "A brief loss of consciousness due to transient global reduction in brain blood flow", "c": "clinical"}, {"q": "What does vertigo describe?", "a": "A false sensation of spinning or movement", "c": "clinical"}, {"q": "What is nystagmus?", "a": "Involuntary rhythmic eye movement", "c": "clinical"}, {"q": "What is dysphagia?", "a": "Difficulty swallowing", "c": "clinical"}, {"q": "What is anosmia?", "a": "Loss of the sense of smell", "c": "clinical"}, {"q": "What is diplopia?", "a": "Double vision", "c": "clinical"}, {"q": "What is tremor?", "a": "An involuntary rhythmic oscillating movement", "c": "clinical"}, {"q": "What is a focal neurological deficit?", "a": "A problem affecting a specific neurological function or body region", "c": "clinical"}, {"q": "Why is sudden one-sided weakness treated as an emergency?", "a": "It may indicate an acute stroke and requires immediate assessment", "c": "clinical"}];
+const pools={};
+questionBank.forEach(q=>(pools[q.c]??=[]).push(q.a));
+const shuffle=arr=>{const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+let round=[],index=0,score=0,answered=0,locked=false;
+const qEl=document.getElementById('quizQuestion'),oEl=document.getElementById('quizOptions'),fEl=document.getElementById('quizFeedback');
+const countEl=document.getElementById('quizCount'),scoreEl=document.getElementById('quizScore'),doneEl=document.getElementById('quizDone');
+const nextBtn=document.getElementById('nextQuestion'),resultEl=document.getElementById('quizResult');
+function startQuiz(){
+ const n=Number(document.getElementById('quizLength').value);
+ round=shuffle(questionBank).slice(0,n).map(q=>{let wrong=shuffle(pools[q.c].filter(a=>a!==q.a)).slice(0,3);if(wrong.length<3)wrong=shuffle(questionBank.filter(x=>x.a!==q.a).map(x=>x.a)).slice(0,3);return {...q,choices:shuffle([q.a,...wrong])};});
+ index=0;score=0;answered=0;locked=false;scoreEl.textContent='Score: 0';doneEl.textContent='Answered: 0';resultEl.hidden=true;renderQuestion();
+}
+function renderQuestion(){
+ locked=false;fEl.textContent='';oEl.innerHTML='';nextBtn.disabled=true;nextBtn.textContent='Next question';
+ const q=round[index];countEl.textContent=`Question ${index+1} of ${round.length}`;qEl.textContent=q.q;
+ q.choices.forEach(choice=>{const b=document.createElement('button');b.type='button';b.textContent=choice;b.addEventListener('click',()=>choose(choice,b));oEl.appendChild(b);});
+ document.getElementById('quizProgress').style.width=(index/round.length*100)+'%';
+}
+function choose(choice,button){
+ if(locked)return;locked=true;answered++;const q=round[index],buttons=[...oEl.children];
+ buttons.forEach(b=>{b.disabled=true;if(b.textContent===q.a)b.classList.add('correct');});
+ if(choice===q.a){score++;fEl.textContent='Correct!';}else{button.classList.add('wrong');fEl.textContent='Correct answer: '+q.a;}
+ scoreEl.textContent='Score: '+score;doneEl.textContent='Answered: '+answered;nextBtn.disabled=false;
+ nextBtn.textContent=index===round.length-1?'See result':'Next question';
+}
+function showResult(){
+ qEl.textContent='Quiz completed!';oEl.innerHTML='';fEl.textContent='';document.getElementById('quizProgress').style.width='100%';resultEl.hidden=false;
+ const percent=Math.round(score/round.length*100);resultEl.textContent=`Your score: ${score} / ${round.length} (${percent}%). Press Restart / Shuffle to try again.`;nextBtn.disabled=true;
+}
+document.getElementById('startQuiz').addEventListener('click',startQuiz);
+document.getElementById('restartQuiz').addEventListener('click',startQuiz);
+nextBtn.addEventListener('click',()=>{if(index<round.length-1){index++;renderQuestion();}else{showResult();}});
+</script>
+</body></html>
